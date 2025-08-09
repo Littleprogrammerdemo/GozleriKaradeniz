@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gözleri Karadeniz - Fan Support 🖤</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 25%, #1a252f 100%);
+            color: #ecf0f1;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(52, 152, 219, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(46, 204, 113, 0.1) 0%, transparent 50%),
+                linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.4));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="1" fill="%23ffffff15"><animate attributeName="opacity" values="0;1;0" dur="4s" repeatCount="indefinite"/></circle><circle cx="80" cy="30" r="1.5" fill="%23ffffff10"><animate attributeName="opacity" values="0;1;0" dur="3s" repeatCount="indefinite" begin="1s"/></circle><circle cx="40" cy="70" r="1" fill="%23ffffff20"><animate attributeName="opacity" values="0;1;0" dur="5s" repeatCount="indefinite" begin="2s"/></circle></svg>') repeat;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-10px) rotate(1deg); }
+            66% { transform: translateY(5px) rotate(-1deg); }
+        }
+
+        .hero-content {
+            z-index: 10;
+            position: relative;
+        }
+
+        .title {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #3498db, #2ecc71, #1abc9c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .premiere-info {
+            background: rgba(52, 152, 219, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid rgba(52, 152, 219, 0.3);
+            backdrop-filter: blur(10px);
+            margin-bottom: 2rem;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(52, 152, 219, 0.3); }
+            to { box-shadow: 0 0 30px rgba(52, 152, 219, 0.6); }
+        }
+
+        .cast-section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: #3498db;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .cast-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .cast-card {
+            background: linear-gradient(145deg, rgba(52, 73, 94, 0.8), rgba(44, 62, 80, 0.9));
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 2px solid rgba(52, 152, 219, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cast-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(52, 152, 219, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+
+        .cast-card:hover::before {
+            animation: shine 1.5s ease-in-out;
+            opacity: 1;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .cast-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(52, 152, 219, 0.6);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .character-name {
+            font-size: 1.5rem;
+            color: #3498db;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .actor-name {
+            font-size: 1.3rem;
+            color: #2ecc71;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .character-desc {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            line-height: 1.5;
+        }
+
+        .story-section {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.1), rgba(52, 152, 219, 0.1));
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .support-section {
+            padding: 80px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(52, 73, 94, 0.3), rgba(44, 62, 80, 0.5));
+        }
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .support-card {
+            background: rgba(52, 152, 219, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            border: 2px solid rgba(52, 152, 219, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .support-card:hover {
+            background: rgba(52, 152, 219, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .support-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .support-title {
+            font-size: 1.3rem;
+            color: #3498db;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .waves {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="%2334495e"></path></svg>') repeat-x;
+            animation: wave 10s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-50px); }
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(231, 76, 60, 0.6);
+            animation: floatUp 8s ease-out infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .title { font-size: 2.5rem; }
+            .subtitle { font-size: 1.3rem; }
+            .section-title { font-size: 2rem; }
+            .cast-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="hearts"></div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="title">Gözleri Karadeniz</h1>
+            <p class="subtitle">🖤 Eyes Black as the Sea 🖤</p>
+            <div class="premiere-info">
+                <h3>📺 Coming September 2025 on ATV</h3>
+                <p>From the Black Sea to Istanbul's dark streets</p>
+            </div>
+            <p style="font-size: 1.1rem; opacity: 0.8;">Supporting our amazing cast and crew! 💫</p>
+        </div>
+        <div class="waves"></div>
+    </section>
+
+    <section class="cast-section">
+        <h2 class="section-title">✨ Our Beloved Cast ✨</h2>
+        
+        <div class="cast-grid">
+            <div class="cast-card">
+                <div class="character-name">Azil</div>
+                <div class="actor-name">Halit Özgür Sarı</div>
+                <div class="character-desc">The rebellious young man from the Black Sea who discovers he's the lost heir of the powerful Maçari family. His journey from the sea to Istanbul will change everything.</div>
+            </div>
+
+            <div class="cast-card">
+                <div class="character-name">Güneş</div>
+                <div class="actor-name">Özge Yağız</div>
+                <div class="character-desc">The light in Azil's dark world. Her name means "Sun" and she brings warmth to the complex web of family secrets and forbidden love.</div>
+            </div>
+
+            <div class="cast-card">
+                <div class="character-name">Osman Maçari</div>
+                <div class="actor-name">Mehmet Özgür</div>
+                <div class="character-desc">The powerful patriarch of the Maçari dynasty. A man with many secrets who holds the key to Azil's mysterious past.</div>
+            </div>
+
+            <div class="cast-card">
+                <div class="character-name">Fatoş</div>
+                <div class="actor-name">Türkü Su Demirel</div>
+                <div class="character-desc">Osman Maçari's daughter, bringing her own complexity to the family dynamics and Istanbul's elite circles.</div>
+            </div>
+
+            <div class="cast-card">
+                <div class="character-name">Nermin</div>
+                <div class="actor-name">Yonca Şahinbaş</div>
+                <div class="character-desc">A key figure in the Maçari family's intricate web of relationships and power struggles.</div>
+            </div>
+
+            <div class="cast-card">
+                <div class="character-name">Mehmet Maçari</div>
+                <div class="actor-name">Mustafa Açılan</div>
+                <div class="character-desc">Another important member of the powerful Maçari family, with his own role in the unfolding drama.</div>
+            </div>
+        </div>
+
+        <div class="cast-grid">
+            <div class="cast-card">
+                <div class="character-name">Supporting Cast</div>
+                <div class="actor-name">Amazing Ensemble</div>
+                <div class="character-desc">
+                    <strong>Erol Babaoğlu</strong> as Sado • <strong>Ebru Aykaç</strong> as Havva • 
+                    <strong>Eren Ören</strong> as Dursun • <strong>Osman Albayrak</strong> as Kınalı • 
+                    <strong>Onur Özaydın</strong> as Haki • <strong>Gizem Arıkan</strong> as Ayla • 
+                    <strong>Berk Ali Çatal</strong> as Sancar • <strong>Özgür Çınar Deveci</strong> as Yunus • 
+                    <strong>Ayten Uncuoğlu</strong> as Asiye
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="story-section">
+        <h2 class="section-title">🌊 The Story 🌊</h2>
+        <div class="story-content">
+            <p>In the rugged beauty of the Black Sea, a rebellious young man named <strong>Azil</strong> discovers a truth that will change his life forever: he is the lost heir of the <strong>Maçari family</strong>, one of Turkey's most powerful dynasties.</p>
+            
+            <p style="margin-top: 20px;">Following his mother's death, Azil embarks on a journey to Istanbul's dark underbelly, seeking answers about his past. There, he becomes entangled in a complex web of <strong>family rivalry</strong>, <strong>betrayal</strong>, and an <strong>impossible love</strong>.</p>
+            
+            <p style="margin-top: 20px;">In a world of intrigue and power struggles, Azil's test will be measured not only by <strong>courage</strong> but also by <strong>conscience</strong>. From the natural beauty of the Black Sea to the shadows of Istanbul, this is a story of identity, family, and the price of truth.</p>
+        </div>
+    </section>
+
+    <section class="support-section">
+        <h2 class="section-title">💖 Show Your Support 💖</h2>
+        
+        <div class="support-grid">
+            <div class="support-card">
+                <div class="support-icon">📺</div>
+                <div class="support-title">Watch Every Episode</div>
+                <div>Tune in every week on ATV and support our amazing cast with your viewership!</div>
+            </div>
+
+            <div class="support-card">
+                <div class="support-icon">💬</div>
+                <div class="support-title">Social Media Love</div>
+                <div>Share, like, and comment on posts about Gözleri Karadeniz. Use hashtags to spread the love!</div>
+            </div>
+
+            <div class="support-card">
+                <div class="support-icon">⭐</div>
+                <div class="support-title">Rate & Review</div>
+                <div>Leave positive reviews and high ratings on TV platforms and social media to support the series!</div>
+            </div>
+
+            <div class="support-card">
+                <div class="support-icon">🎭</div>
+                <div class="support-title">Celebrate the Cast</div>
+                <div>Show appreciation for Halit Özgür Sarı, Özge Yağız, and the entire talented cast!</div>
+            </div>
+        </div>
+
+        <div style="margin-top: 50px; font-size: 1.2rem;">
+            <p><strong>🖤 Together we support Gözleri Karadeniz! 🖤</strong></p>
+            <p style="margin-top: 10px; opacity: 0.8;">From a Halit fan with love 🌊</p>
+        </div>
+    </section>
+
+    <script>
+        // Create floating hearts animation
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '🖤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            heart.style.opacity = Math.random() * 0.8 + 0.2;
+            heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            
+            document.getElementById('hearts').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        setInterval(createHeart, 2000);
+
+        
+        for (let i = 0; i < 5; i++) {
+            setTimeout(createHeart, i * 400);
+        }
+
+        window.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('.cast-card');
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        document.querySelectorAll('.cast-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(50px)';
+            card.style.transition = 'all 0.6s ease';
+        });
+    </script>
+</body>
+</html>
